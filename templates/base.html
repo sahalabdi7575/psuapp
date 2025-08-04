@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} home page{% endblock%}</title>
+</head>
+<body>
+    <header>
+       <center>
+         <img src="{{url_for('static',filename='psulogo.png')}}" alt="logo" width="300">
+        <h1>university management system</h1>
+       </center>
+        
+        <nav>
+            <a href="{{url_for('index')}}">home</a>|
+            <a href="{{url_for('about')}}">about</a>|
+            <a href="{{url_for('contact')}}">contact</a>|
+            <a href="{{ url_for('add') }}">Add Student</a>
+            <a href="{{ url_for('register') }}">Register</a>
+         
+            <hr style="background-color: blue; height: 2px;">
+
+        </nav>
+    </header>
+    <main>
+        {% block content%} {% endblock %}
+    </main>
+    <footer>
+        <hr style="background-color: blue; height: 2px;">
+        <center>
+            <p style="color: blue; font-size: 24px;">&copy; <span id="year"></span> puntland state university</p>
+        </center>
+        <script>
+            document.getElementById("year").textContent=new Date().getFullYear();
+        </script>
+    </footer>
+</body>
+</html>
